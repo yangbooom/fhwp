@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>rhwp tauri</title>
+    <style>
+      body { font-family: sans-serif; margin: 0; }
+      header { display: flex; gap: 8px; padding: 12px; border-bottom: 1px solid #ddd; }
+      main { display: grid; grid-template-columns: 260px 1fr; height: calc(100vh - 58px); }
+      #sidebar { border-right: 1px solid #ddd; padding: 12px; overflow: auto; }
+      #viewer { padding: 12px; overflow: auto; background: #f6f6f6; }
+      .panel { margin-bottom: 12px; }
+      textarea,input,button,select { width: 100%; box-sizing: border-box; margin-top: 6px; }
+      .row { display:flex; gap:8px; }
+      .row > * { flex:1; }
+      #svgContainer { background: white; min-height: 400px; box-shadow: 0 0 0 1px #ddd inset; }
+      pre { white-space: pre-wrap; word-break: break-word; font-size: 12px; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <button id="openBtn">파일 열기</button>
+      <button id="saveHwpBtn">HWP 저장</button>
+      <button id="saveHwpxBtn">HWPX 저장</button>
+      <button id="exportSvgBtn">전체 SVG 내보내기</button>
+    </header>
+    <main>
+      <aside id="sidebar">
+        <div class="panel">
+          <strong>문서 정보</strong>
+          <pre id="docInfo">없음</pre>
+        </div>
+        <div class="panel">
+          <strong>페이지</strong>
+          <div class="row"><button id="prevPageBtn">이전</button><button id="nextPageBtn">다음</button></div>
+          <label>현재 페이지<input id="pageNum" type="number" min="1" value="1" /></label>
+        </div>
+        <div class="panel">
+          <strong>텍스트 삽입</strong>
+          <label>Section<input id="sectionIdx" type="number" value="0" min="0"/></label>
+          <label>Paragraph<input id="paragraphIdx" type="number" value="0" min="0"/></label>
+          <label>Offset<input id="charOffset" type="number" value="0" min="0"/></label>
+          <textarea id="insertText" rows="4" placeholder="삽입할 텍스트"></textarea>
+          <button id="insertBtn">삽입 실행</button>
+        </div>
+        <pre id="status"></pre>
+      </aside>
+      <section id="viewer">
+        <div id="svgContainer"></div>
+      </section>
+    </main>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
